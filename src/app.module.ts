@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { OcppModule } from './ocpp/ocpp.module';
 
 @Module({
-	imports: [],
-	controllers: [AppController],
-	providers: [AppService],
+	imports: [OcppModule],
+	controllers: [],
+	providers: [],
 })
 export class AppModule {}

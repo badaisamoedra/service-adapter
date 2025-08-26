@@ -3,6 +3,18 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "webpack": true
+  },
+  "projects": {
+    "ocpp": {
+      "type": "library",
+      "root": "libs/ocpp",
+      "entryFile": "index",
+      "sourceRoot": "libs/ocpp/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/ocpp/tsconfig.lib.json"
+      }
+    }
   }
 }

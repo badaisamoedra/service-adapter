@@ -16,6 +16,14 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "ocpp/ocpp": [
+        "libs/ocpp/src"
+      ],
+      "ocpp/ocpp/*": [
+        "libs/ocpp/src/*"
+      ]
+    }
   }
 }
