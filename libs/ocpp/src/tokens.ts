@@ -1,0 +1,2 @@
+export const OCPP_SERVER_OPTIONS = Symbol('OCPP_SERVER_OPTIONS');
+export const OCPP_CLIENT_OPTIONS = Symbol('OCPP_CLIENT_OPTIONS');
