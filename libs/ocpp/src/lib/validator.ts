@@ -38,7 +38,6 @@ export class Validator {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	validate(schemaId: string, params: any): boolean {
 		const validator = this._ajv.getSchema(schemaId);
-		console.log('BERAK ASOY ====>', validator);
 		if (!validator) {
 			throw createRPCError(
 				'ProtocolError',
@@ -52,7 +51,6 @@ export class Validator {
 			const rpcErrorCode =
 				errorCodeLUT[first.keyword] ?? 'FormatViolation';
 
-			console.log('BERAK ASOY 02 ====>', params, rpcErrorCode);
 			throw createRPCError(
 				rpcErrorCode,
 				this._ajv.errorsText(validator.errors),
@@ -69,7 +67,6 @@ export class Validator {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function createValidator(subprotocol: string, json: any): Validator {
-	console.log('BERAK ASOY 03 ====>');
 	const ajv = new Ajv({ strictSchema: false });
 	addFormats(ajv as any);
 	ajv.addSchema(json);
