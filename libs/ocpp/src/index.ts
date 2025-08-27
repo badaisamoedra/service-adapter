@@ -4,6 +4,11 @@ export * from './client.service';
 export * from './types';
 export * from './tokens';
 
+// Low-level exports (optional) for direct usage if needed
+export { RPCServer } from './lib/server';
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+export const RPCClient: any = require('./lib/client');
+
 export { createRPCError } from './lib/util';
 export { createValidator } from './lib/validator';
 export { NOREPLY } from './lib/symbols';

@@ -816,12 +816,6 @@ class RPCClient extends EventEmitter {
                     throw createRPCError("NotImplemented", `Unable to handle '${method}' calls`, {});
                 }
 
-                // Log inbound OCPP request method and payload
-                try {
-                    // benign logging; avoid throwing
-                    console.log(`[OCPP] INBOUND ${this._identity ?? '-'} ${method}: ${JSON.stringify(params)}`);
-                } catch {}
-
                 if (this._strictProtocols.includes(this._protocol)) {
                     // perform some strict-mode checks
                     const validator = this._strictValidators.get(this._protocol);

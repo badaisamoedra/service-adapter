@@ -8,7 +8,7 @@ import strictValidators = require('./standard-validators');
 import { getPackageIdent } from './util';
 import { WebsocketUpgradeError } from './errors';
 
-class RPCServer extends EventEmitter {
+export class RPCServer extends EventEmitter {
 	constructor(options) {
 		super();
 
@@ -142,15 +142,20 @@ class RPCServer extends EventEmitter {
 				const endpoint = pathParts.join('/') || '/';
 				const remoteAddress = request.socket.remoteAddress;
 				const protocols =
-				'sec-websocket-protocol' in request.headers
-				? parseSubprotocols(
-				request.headers['sec-websocket-protocol'] as string,
-				)
-				: new Set<string>();
+					'sec-websocket-protocol' in request.headers
+						? parseSubprotocols(
+								request.headers[
+									'sec-websocket-protocol'
+								] as string,
+							)
+						: new Set<string>();
 
-        if (this._options.strictMode && protocols.size === 0) {
-          throw new WebsocketUpgradeError(400, 'Missing Sec-WebSocket-Protocol header');
-        }
+				if (this._options.strictMode && protocols.size === 0) {
+					throw new WebsocketUpgradeError(
+						400,
+						'Missing Sec-WebSocket-Protocol header',
+					);
+				}
 
 				let password;
 				if (headers.authorization) {
@@ -204,14 +209,28 @@ class RPCServer extends EventEmitter {
 						}
 
 						if (protocol === undefined) {
-						const candidate = (this._options.protocols ?? []).find((p) => protocols.has(p));
-						if (candidate) {
-						  protocol = candidate;
-						  } else if (protocols.size > 0 && (this._options.protocols?.length ?? 0) > 0) {
-						  throw new WebsocketUpgradeError(400, 'No compatible subprotocol');
-						}
-						} else if (protocol !== false && !protocols.has(protocol)) {
-						throw new WebsocketUpgradeError(400, `Client doesn't support expected subprotocol`);
+							const candidate = (
+								this._options.protocols ?? []
+							).find((p) => protocols.has(p));
+							if (candidate) {
+								protocol = candidate;
+							} else if (
+								protocols.size > 0 &&
+								(this._options.protocols?.length ?? 0) > 0
+							) {
+								throw new WebsocketUpgradeError(
+									400,
+									'No compatible subprotocol',
+								);
+							}
+						} else if (
+							protocol !== false &&
+							!protocols.has(protocol)
+						) {
+							throw new WebsocketUpgradeError(
+								400,
+								`Client doesn't support expected subprotocol`,
+							);
 						}
 
 						this._pendingUpgrades.set(request, {
@@ -355,5 +374,3 @@ class RPCServer extends EventEmitter {
 		}
 	}
 }
-
-export = RPCServer;
