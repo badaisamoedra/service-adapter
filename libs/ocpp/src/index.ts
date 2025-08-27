@@ -1,8 +1,8 @@
 export * from './ocpp.module';
-export * from './server.service';
-export * from './client.service';
-export * from './types';
-export * from './tokens';
+export * from './services/ocpp-server.service';
+export * from './services/ocpp-client.service';
+export * from './services/common/types';
+export * from './services/common/tokens';
 
 // Low-level exports (optional) for direct usage if needed
 export { RPCServer } from './lib/server';
@@ -13,4 +13,4 @@ export { createRPCError } from './lib/util';
 export { createValidator } from './lib/validator';
 export { NOREPLY } from './lib/symbols';
 export * from './lib/errors';
-export type { IHandlersOption } from './types';
+export type { IHandlersOption } from './services/common/types';

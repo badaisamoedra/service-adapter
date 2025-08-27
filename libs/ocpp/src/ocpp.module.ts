@@ -1,8 +1,11 @@
 import { DynamicModule, Module, Provider, Global } from '@nestjs/common';
-import { OCPP_CLIENT_OPTIONS, OCPP_SERVER_OPTIONS } from './tokens';
-import { OcppServerService } from './server.service';
-import { OcppClientService } from './client.service';
-import type { OcppServerOptions } from './types';
+import {
+	OCPP_CLIENT_OPTIONS,
+	OCPP_SERVER_OPTIONS,
+} from './services/common/tokens';
+import { OcppServerService } from './services/ocpp-server.service';
+import { OcppClientService } from './services/ocpp-client.service';
+import type { OcppServerOptions } from './services/common/types';
 
 export interface OcppModuleAsyncOptions {
 	imports?: any[];

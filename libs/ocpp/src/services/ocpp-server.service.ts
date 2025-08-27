@@ -2,13 +2,13 @@ import { Inject, Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { EventEmitter } from 'events';
 import type { Server as HttpServer } from 'http';
 import type { AddressInfo } from 'net';
-import { OCPP_SERVER_OPTIONS } from './tokens';
-import type { AuthCallback, OcppServerOptions } from './types';
+import { OCPP_SERVER_OPTIONS } from './common/tokens';
+import type { AuthCallback, OcppServerOptions } from './common/types';
 
 // RPCServer is CommonJS default export from ./lib/server.js
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 // const RPCServer: any = require('./lib/server');
-import { RPCServer } from './lib/server';
+import { RPCServer } from '../lib/server';
 
 export interface ListenOptions {
 	port: number;

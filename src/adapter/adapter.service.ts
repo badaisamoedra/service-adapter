@@ -42,21 +42,15 @@ export class AdapterService {
 			const cpId = client.identity;
 			this.logger.log(`New CP connected: ${cpId}`);
 
-			try {
-				// BootNotification Handler
-				client.handle('BootNotification', async (payload: any) => {
-					this.logger.log(
-						`BootNotification: ${JSON.stringify(payload)}`,
-					);
-					return {
-						status: 'Accepted',
-						currentTime: new Date().toISOString(),
-						interval: 300,
-					};
-				});
-			} catch (error: any) {
-				throw createRPCError(error.type, error.message);
-			}
+			// BootNotification Handler
+			client.handle('BootNotification', async (payload: any) => {
+				this.logger.log(`BootNotification: ${JSON.stringify(payload)}`);
+				return {
+					status: 'Accepted',
+					currentTime: new Date().toISOString(),
+					interval: 300,
+				};
+			});
 
 			// Heartbeat Handler
 			client.handle('Heartbeat', async () => {

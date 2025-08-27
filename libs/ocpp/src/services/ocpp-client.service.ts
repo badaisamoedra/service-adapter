@@ -1,11 +1,11 @@
 import { Inject, Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
-import { OCPP_CLIENT_OPTIONS } from './tokens';
-import type { OcppClientOptions } from './types';
+import { OCPP_CLIENT_OPTIONS } from './common/tokens';
+import type { OcppClientOptions } from './common/types';
 
 // client.js exports module.exports = RPCClient (CJS default export)
 // Use require-style import to interop safely without esModuleInterop.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const RPCClient: any = require('./lib/client');
+const RPCClient: any = require('../lib/client');
 
 @Injectable()
 export class OcppClientService implements OnModuleDestroy {
