@@ -83,7 +83,6 @@ export function validateBasicAuth(
 	cpId: string,
 	password?: Buffer | string | null,
 ): boolean {
-	console.log('password ==>', password);
 	if (password == null) return false;
 	const expected = CP_PASSWORD[cpId];
 	if (!expected) return false;

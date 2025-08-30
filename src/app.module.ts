@@ -3,6 +3,9 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { OcppLibModule } from '@ocpp';
 import { OcppModule } from './adapter/adapter.module';
 
+import { KafkaModule } from './kafka/kafka.module';
+import { HandlersModule } from './adapter/handlers/handlers.module';
+
 @Module({
 	imports: [
 		ConfigModule.forRoot({
@@ -63,6 +66,8 @@ import { OcppModule } from './adapter/adapter.module';
 				};
 			},
 		}),
+		KafkaModule,
+		HandlersModule,
 		OcppModule,
 	],
 	controllers: [],
